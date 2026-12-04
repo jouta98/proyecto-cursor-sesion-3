@@ -3,23 +3,19 @@
 Python 3.10 o posterior. Django 5.2.20, SQLite. Aplicación local de solicitudes.
 No necesita Node, Docker, API de IA ni base de datos externa.
 
-## Carpetas
-- 01_inicio: cuatro pruebas iniciales y dos defectos docentes intencionales.
-- 02_referencia: correcciones y 19 pruebas.
-- 03_integrador_resuelto: agrega búsqueda por título y cinco pruebas (24 en total).
+## Esta copia
 
-Trabajar en 01_inicio; usar las demás únicamente para comparar al cierre.
-No ejecutar inicio en un servidor público ni con datos reales.
+El material docente hablaba de carpetas `01_inicio`, `02_referencia` y `03_integrador_resuelto`. Esta carpeta es la entrega ya integrada; no hay que trabajar en `01_inicio`.
 
-## Estado de esta copia (repo actual)
+Estado actual:
 
-Respecto al paquete docente **01_inicio**, aquí ya están integrados:
+- Correcciones **CA-06** y **CA-07**.
+- Búsqueda `q` y sugerencias `GET /solicitudes/sugerencias/` (máximo 8, solo propias).
+- Tras el login, sin `next`, se abre `/inicio/`. El listado sigue en `/`.
+- **36** pruebas en `solicitudes/tests.py` (`manage.py test` → 36/36 OK el 2026-12-04).
+- Front institucional: tabla, controles propios, logo `static/img/mop-folio-logo.png`, fondo de inicio `static/img/moneda-ia.png`, 404 institucional.
 
-- Correcciones **CA-06** y **CA-07** en vistas.
-- Ejercicio **búsqueda `q`** (formulario + `icontains`).
-- **29** pruebas en `solicitudes/tests.py` (ver `docs/matriz.md`).
-- Front institucional (`templates/`, `static/`).
-- Página **404** (`templates/404.html`; con `DEBUG=1` usa `config.middleware.Pagina404InstitucionalMiddleware`).
+No ejecutar en un servidor público ni con datos reales. No se versionan `.venv/`, `.env` ni `*.sqlite3`. Sí se versiona `.env.example`.
 
 Evidencias: `docs/entrega.md`, `docs/plan-pruebas.md`, `docs/plan-regresion.md`.  
 Spec: `spec/entregalab.md`.
@@ -42,7 +38,9 @@ Crear una clave local cuando sembrar_demo lo solicite. Usuarios: ana y bruno,
 ni bases de datos. .env.example NO se carga automáticamente. Cada nueva terminal
 requiere configurar las variables. Ctrl+C detiene el servidor.
 
-Abrir http://127.0.0.1:8000/accounts/login/.
+Abrir http://127.0.0.1:8000/accounts/login/. Sin `next`, el login llega a `/inicio/`.
+
+El repositorio de entrega es el personal. No usar el remoto del material docente como destino de `git push`.
 
 ## Pruebas
 Sustituir python por el ejecutable del entorno si no está activado:

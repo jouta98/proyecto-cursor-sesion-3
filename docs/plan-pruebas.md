@@ -2,7 +2,7 @@
 
 **Proyecto:** `proyecto-cursor-sesion-3`  
 **Referencias:** `docs/requerimiento.md`, `spec/entregalab.md`, `README.md`, `docs/revisor.md`, `.cursor/rules/laboratorio.mdc`  
-**Fecha del plan:** 2026-12-03  
+**Fecha del plan:** 2026-12-04  
 **Alcance:** aplicación local de solicitudes (Django 5.2, SQLite), datos ficticios, host `127.0.0.1`.
 
 ---
@@ -17,7 +17,7 @@ Verificar el cumplimiento de los criterios **CA-01 a CA-12** del contrato del la
 
 | Capa | Qué valida | Herramientas / artefactos |
 |------|------------|---------------------------|
-| **Unitaria** | Reglas del formulario `FiltroSolicitudForm`, futuro campo `q`, `aplicar_filtros` | `TestCase` sin HTTP, instanciar formularios y selectores |
+| **Unitaria** | Reglas del formulario `FiltroSolicitudForm`, campo `q`, `aplicar_filtros` | `TestCase` sin HTTP, instanciar formularios y selectores |
 | **Integración HTTP** | Vistas, redirecciones, 404, CSRF, métodos GET/POST, paginación en respuesta | `django.test.Client`, `reverse()`, `assertContains` |
 | **Configuración** | Arranque seguro, secretos fuera del repo | `manage.py check`, prueba de import de settings sin `DJANGO_SECRET_KEY`, revisión `.gitignore` |
 | **Manual exploratoria** | Flujo completo en navegador, usabilidad de filtros y paginación | Checklist en `http://127.0.0.1:8000` con usuarios `ana` / `bruno` |
@@ -31,8 +31,8 @@ Verificar el cumplimiento de los criterios **CA-01 a CA-12** del contrato del la
 ### 1.4 Criterios de salida
 
 - Matriz actualizada con **resultado real** por caso (OK / FALLO / PENDIENTE).
-- Suite automatizada alineada a criterios (objetivo docente: ~19 casos tras correcciones; ~24 con `q`).
-- Defectos docentes visibles en matriz hasta corregir vistas (no ocultar con aserciones débiles).
+- Suite automatizada alineada a criterios. El material docente hablaba de unas 19 o 24 pruebas; esta copia tiene 36.
+- No ocultar fallos debilitando aserciones.
 
 ### 1.5 Rutas Django (mapeo)
 
@@ -40,7 +40,9 @@ Verificar el cumplimiento de los criterios **CA-01 a CA-12** del contrato del la
 |------|--------|--------|
 | `/accounts/login/` | `login` | `LoginView` |
 | `/accounts/logout/` | `logout` | `LogoutView` (POST) |
+| `/inicio/` | `inicio` | `views.inicio` |
 | `/` | `listado` | `views.listado` |
+| `/solicitudes/sugerencias/` | `sugerencias` | `views.sugerencias` |
 | `/solicitudes/<pk>/` | `detalle` | `views.detalle` |
 | `/solicitudes/<pk>/cerrar/` | `cerrar` | `views.cerrar` |
 
@@ -55,16 +57,18 @@ Cada criterio del contrato tiene al menos un caso identificado como **TP-CAxx-yy
 
 ## 3. Estado actual vs objetivo
 
-### 3.1 Suite automatizada (2026-12-03)
+### 3.1 Suite automatizada (2026-12-04)
 
 | Clase en `solicitudes/tests.py` | Rol |
 |---------------------------------|-----|
 | `PruebasIniciales` | CA-01 parcial, CA-02 parcial, CA-03/04 en formulario |
 | `PruebasPlanCA01` … `CA12` | CA-01…CA-12 por criterio |
-| `PruebasPlanQ` | Ejercicio integrador `q` (TP-Q-01…05) |
+| `PruebasPlanQ` | Búsqueda `q` (TP-Q-01…05) |
+| `PruebasInicio` | `/inicio/` y `LOGIN_REDIRECT_URL` |
+| `PruebasSugerencias` | `GET /solicitudes/sugerencias/` |
 
-**Evidencia:** `manage.py check` → 0 issues; `manage.py test -v 2` → **29/29 OK**.  
-Detalle en `docs/matriz.md` (cada TP-* mapeado a un test).
+**Evidencia:** `manage.py check` → 0 issues; `manage.py test` → **36/36 OK**.  
+Detalle en `docs/matriz.md`.
 
 ### 3.2 Criterios y vistas (alineado al contrato)
 
@@ -73,7 +77,9 @@ Detalle en `docs/matriz.md` (cada TP-* mapeado a un test).
 | CA-06 | `detalle` usa `solicitudes_autorizadas(request.user)` |
 | CA-07 | `cerrar` con `@require_POST` |
 | Ejercicio `q` | `FiltroSolicitudForm.q` (opcional, max 80, strip); `aplicar_filtros` → `titulo__icontains` |
-| UI | Plantillas + `static/css` (Kit Digital / EntregaLab) |
+| Sugerencias | `views.sugerencias`: máximo 8, solo del usuario, `q` vacío → `[]` |
+| Inicio | `LOGIN_REDIRECT_URL = inicio`; anónimo en `/inicio/` → 302 |
+| UI | Tabla, controles propios, logo MOP, fondo de inicio, 404 institucional |
 | CA-06 UX (404) | `templates/404.html`, `handler404`, `Pagina404InstitucionalMiddleware` (DEBUG=1) |
 
 Los defectos docentes iniciales del paquete **01_inicio** están **corregidos** en esta copia del repo.
@@ -82,15 +88,15 @@ Los defectos docentes iniciales del paquete **01_inicio** están **corregidos** 
 
 | Métrica | Valor actual |
 |---------|----------------|
-| Tests Django | 29 |
-| Casos en matriz | 35 (todos OK documentados) |
-| Referencia README (19 / 24) | Superada (29 incluye CSRF logout y 404 en contenido CA-06) |
+| Tests Django | 36 |
+| Casos en matriz | 38 (todos OK documentados) |
+| Referencia docente (19 / 24) | Superada (36 incluye inicio, sugerencias, CSRF y 404) |
 
 ---
 
 ## 4. Ejercicio README — campo `q`
 
-**Estado:** **implementado** (`solicitudes/forms.py`, `solicitudes/selectors.py`, listado vía `form.as_p`).
+**Estado:** **implementado** (`solicitudes/forms.py`, `solicitudes/selectors.py`, campos del listado en la plantilla).
 
 | ID | Test |
 |----|------|
@@ -186,12 +192,12 @@ $env:DJANGO_DEBUG = "1"
 5. Detalle propio: descripción se lee sin ejecutar HTML.
 6. Cerrar solicitud abierta (botón POST); mensaje de éxito.
 7. Solicitud ajena o `pk` inexistente → **404 institucional** (no página amarilla de Django).
-8. Cerrar sesión (POST Salir).
+8. Tras el login se abre `/inicio/`. Cerrar sesión desde el menú de cuenta (POST).
 
 ### 6.3 Resultados registrados en matriz
 
 - `manage.py check` → OK (0 issues).
-- `manage.py test -v 2` → **29/29 OK**.
+- `manage.py test` → **36/36 OK** (2026-12-04).
 - TM-01…03 → OK (2026-12-03, navegador).
 
 ---
@@ -200,9 +206,9 @@ $env:DJANGO_DEBUG = "1"
 
 - [x] Estrategia por capas definida (unitaria, HTTP, configuración, manual).
 - [x] CA-01…CA-12 con al menos un caso cada uno en `docs/matriz.md`.
-- [x] Estado actual refleja suite 29 y correcciones CA-06/CA-07.
+- [x] Estado actual refleja suite 36, inicio, sugerencias y correcciones CA-06/CA-07.
 - [x] Ejercicio `q` implementado y con tests.
-- [x] Matriz con 35 casos OK documentados.
+- [x] Matriz con 38 filas OK documentadas.
 - [x] Sin debilitar pruebas ni exponer secretos en documentación.
 
 ---
@@ -211,7 +217,7 @@ $env:DJANGO_DEBUG = "1"
 
 Orden de clases (regresión completa = ejecutar todas):
 
-`PruebasIniciales` → `PruebasPlanCA01`…`CA12` → `PruebasPlanQ`.
+`PruebasIniciales` → `PruebasPlanCA01`…`CA12` → `PruebasPlanQ` → `PruebasInicio` → `PruebasSugerencias`.
 
 Mantenimiento futuro: añadir tests nuevos al final de la clase que corresponda al criterio; actualizar `docs/matriz.md` y `docs/plan-regresion.md`.
 
@@ -221,8 +227,8 @@ Mantenimiento futuro: añadir tests nuevos al final de la clase que corresponda 
 
 | Métrica | Valor |
 |---------|--------|
-| Casos en matriz | 35 |
-| Tests automatizados | 29 |
+| Casos en matriz | 38 |
+| Tests automatizados | 36 |
 | Manual TM | 3 (OK 2026-12-03) |
 | PENDIENTE en matriz | 0 |
 

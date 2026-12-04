@@ -2,8 +2,8 @@
 
 **Proyecto:** `proyecto-cursor-sesion-3`  
 **Relacionado con:** `spec/entregalab.md`, `docs/plan-pruebas.md`, `docs/matriz.md`, `docs/requerimiento.md`  
-**Última revisión:** 2026-12-03  
-**Alcance:** impedir que cambios rompan criterios CA-01…CA-12, ejercicio `q`, UX 404 y kit de plantillas.
+**Última revisión:** 2026-12-04  
+**Alcance:** impedir que cambios rompan criterios CA-01…CA-12, ejercicio `q`, sugerencias, vista inicio, UX 404 y kit de plantillas.
 
 ---
 
@@ -12,22 +12,23 @@
 | Concepto | En EntregaLab |
 |----------|----------------|
 | **Regresión** | Re-ejecutar comprobaciones conocidas tras un cambio (CA-01…CA-12, TP-*, TM-*, TP-Q-*). |
-| **Objetivo** | Detectar regresiones en autorización, CSRF, filtros, paginación, `q`, escape y 404. |
+| **Objetivo** | Detectar regresiones en autorización, CSRF, filtros, paginación, `q`, sugerencias, inicio, escape y 404. |
 | **No es** | Auditoría de producción ni E2E visual automatizado. |
 
-Suite principal: `solicitudes/tests.py` (29 tests) + actualización de `docs/matriz.md`.
+Suite principal: `solicitudes/tests.py` (36 tests) + actualización de `docs/matriz.md`.
 
 ---
 
 ## 2. Línea base (baseline)
 
-| Elemento | Estado (2026-12-03) |
+| Elemento | Estado (2026-12-04) |
 |----------|---------------------|
-| Tests automatizados | **29** (`PruebasIniciales`, `PruebasPlanCA01`…`CA12`, `PruebasPlanQ`) |
+| Tests automatizados | **36** (`PruebasIniciales`, `PruebasPlanCA01`…`CA12`, `PruebasPlanQ`, `PruebasInicio`, `PruebasSugerencias`) |
 | `manage.py check` | 0 issues con `DJANGO_SECRET_KEY` configurado |
-| Matriz | 35 casos OK (29 auto + 1 estático CA-12-02 + 3 manual + casos TP-Q) |
+| Matriz | 38 filas OK |
 | CA-06 / CA-07 | Corregidos en vistas; tests en verde |
-| Campo `q` | Implementado; TP-Q-* en regresión completa |
+| Campo `q` y sugerencias | Implementados; TP-Q-* y `PruebasSugerencias` en la suite |
+| Inicio | `/inicio/` exige login; destino por defecto tras login |
 | 404 institucional | `templates/404.html` + middleware con `DEBUG=1` |
 
 **Regla:** no copiar “verde” de otra carpeta del README sin ejecutar aquí.
@@ -60,7 +61,7 @@ $env:DJANGO_DEBUG = "1"
 ```
 
 **Bloqueo:** cualquier fallo en `check` o en la suite.  
-**Cobertura mínima:** las **29** pruebas (no solo las 4 iniciales).
+**Cobertura mínima:** las **36** pruebas.
 
 ### 4.2 Completa (automática + documentación)
 
@@ -85,7 +86,8 @@ Estado documentado: OK 2026-12-03 en matriz.
 | Área | Tests / casos |
 |------|----------------|
 | Auth | TP-CA01-*, TP-CA12-03 |
-| Listado / filtros / `q` | TP-CA02-05, TP-CA11-*, TP-Q-* |
+| Listado / filtros / `q` / sugerencias | TP-CA02-05, TP-CA11-*, TP-Q-*, `PruebasSugerencias` |
+| Inicio | `PruebasInicio` |
 | Detalle / 404 | TP-CA06-01 (contenido), TP-CA10-01 |
 | Cierre / CSRF | TP-CA07-*, TP-CA08-*, TP-CA09-* |
 | Config / secretos | TP-CA12-* |
@@ -111,7 +113,9 @@ Estado documentado: OK 2026-12-03 en matriz.
 | `PruebasPlanCA11` | 2 |
 | `PruebasPlanCA12` | 1 |
 | `PruebasPlanQ` | 5 |
-| **Total** | **29** |
+| `PruebasInicio` | 2 |
+| `PruebasSugerencias` | 5 |
+| **Total** | **36** |
 
 **Prohibido:** debilitar aserciones (404→200, omitir CSRF, `@skip` sin justificación).
 
@@ -119,13 +123,13 @@ Estado documentado: OK 2026-12-03 en matriz.
 
 ## 7. Registro de ejecuciones
 
-Ver plantilla en `docs/entrega.md` (sección Regresión). Historial actualizado 2026-12-03.
+Ver plantilla en `docs/entrega.md` (sección Regresión). Historial actualizado 2026-12-04.
 
 ---
 
 ## 8. Criterios de aceptación
 
-- [x] Baseline 29 tests documentado.
+- [x] Baseline 36 tests documentado.
 - [x] Disparadores incluyen middleware/templates.
 - [x] Matriz y entrega enlazadas.
 - [x] Historial en `docs/entrega.md`.

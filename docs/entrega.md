@@ -1,6 +1,6 @@
 # Entrega de evidencias — EntregaLab
 
-**Fecha:** 2026-12-03  
+**Fecha:** 2026-12-04  
 **Proyecto:** `proyecto-cursor-sesion-3` (laboratorio clase 3)  
 **Contrato:** `docs/requerimiento.md`  
 **Matriz actualizada:** `docs/matriz.md`  
@@ -32,17 +32,23 @@ Ejecutado en navegador con usuarios de laboratorio local (sin registrar claves e
 
 ---
 
-## Regresión — 2026-12-03
+## Alcance de esta copia
+
+Inicio en `/inicio/` tras el login, sugerencias de título, listado en tabla con controles propios, logo MOP, fondo de La Moneda y 404 institucional. Spec: `spec/entregalab.md`. Matriz: `docs/matriz.md`.
+
+## Regresión — 2026-12-04
 
 | Campo | Valor |
 |-------|--------|
-| Motivo del cambio | Sincronización documentación; verificación baseline |
-| Nivel | Completo |
+| Motivo del cambio | Documentación alineada a la spec v1.0.3 |
+| Nivel | Completo (automático) |
 | `manage.py check` | **OK** — 0 issues |
-| `manage.py test` | **OK** — **29/29** (~1,6 s) |
+| `manage.py test` | **OK** — **36/36** (~1,8 s) |
 | Matriz / planes | `matriz.md`, `plan-pruebas.md`, `plan-regresion.md` actualizados |
-| Ejercicio `q` | Implementado |
-| UI / 404 | Kit en `templates/` + `static/`; middleware `Pagina404InstitucionalMiddleware` |
+| Ejercicio `q` y sugerencias | Implementados |
+| UI / 404 | Logo, inicio, tabla y middleware `Pagina404InstitucionalMiddleware` |
+
+Los casos manuales TM-01…TM-03 siguen con el resultado del 2026-12-03. Esta pasada no los repitió.
 
 ---
 
@@ -60,17 +66,18 @@ $env:DJANGO_DEBUG = "1"
 
 ## Cambios de código relevantes para la evidencia
 
-1. **`solicitudes/views.py`:** autorización en `detalle`; `@require_POST` en `cerrar`.
-2. **`solicitudes/tests.py`:** 29 tests (CA-01…CA-12, TP-Q, CSRF logout).
+1. **`solicitudes/views.py`:** autorización en `detalle`; `@require_POST` en `cerrar`; `inicio`; `sugerencias`.
+2. **`solicitudes/tests.py`:** 36 tests (CA-01…CA-12, `q`, inicio, sugerencias, CSRF logout).
 3. **`solicitudes/forms.py` / `selectors.py`:** campo `q` y filtro `icontains`.
-4. **Presentación:** `templates/` (listado, login v2, `404.html`), `static/css/`, `STATICFILES_DIRS`.
+4. **Presentación:** tabla, controles propios, logo `static/img/mop-folio-logo.png`, fondo `static/img/moneda-ia.png`, login y `404.html`.
 5. **404:** `config/views.page_not_found`, `handler404`, `config/middleware.Pagina404InstitucionalMiddleware` (DEBUG=1).
+6. **Sesión:** `LOGIN_REDIRECT_URL = inicio`. Logout sigue siendo POST con CSRF.
 
 ---
 
 ## Criterios CA-01…CA-12
 
-Cobertura automática y manual documentada en `docs/matriz.md` (35 casos OK).
+Cobertura automática y manual documentada en `docs/matriz.md` (38 filas OK; 36 tests el 2026-12-04).
 
 ---
 

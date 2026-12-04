@@ -2,8 +2,8 @@
 
 Actualizar **Resultado real** y **Estado** tras cada ejecución. No registrar valores de secretos.
 
-**Última ejecución global:** 2026-12-04 — `check` OK; `test` → **36/36 OK**.  
-**Código:** CA-06/07 corregidos; `q` implementado; 404 + `Pagina404InstitucionalMiddleware` (DEBUG=1).
+**Última ejecución global:** 2026-12-04 — `manage.py check` OK (0 issues); `manage.py test` → **36/36 OK** (~1,8 s).  
+**Código:** CA-06/07 corregidos; `q` y sugerencias (`/solicitudes/sugerencias/`, máx. 8, solo propias); login sin `next` → `/inicio/`; listado en `/`; 404 institucional con `Pagina404InstitucionalMiddleware` si `DEBUG=1`.
 
 | Criterio | Caso | Tipo | Precondiciones / Pasos (resumen) | Esperado | Comando / Test | Resultado real | Estado |
 |----------|------|------|----------------------------------|----------|----------------|----------------|--------|
