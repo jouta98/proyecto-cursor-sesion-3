@@ -1,14 +1,39 @@
 {% extends 'base.html' %}
 {% block content %}
-<article>
-  <h2>{{ solicitud.titulo }}</h2>
-  <p>{{ solicitud.descripcion }}</p>
-  <p>Estado: {{ solicitud.get_estado_display }}</p>
+<article class="card">
+  <h2 class="page-title">{{ solicitud.titulo }}</h2>
+  <p class="detalle-meta">
+    {% if solicitud.estado == 'cerrada' %}
+      <span class="badge badge--cerrada">
+        <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+        {{ solicitud.get_estado_display }}
+      </span>
+    {% else %}
+      <span class="badge badge--abierta">
+        <span class="material-symbols-outlined" aria-hidden="true">pending</span>
+        {{ solicitud.get_estado_display }}
+      </span>
+    {% endif %}
+    <span class="detalle-fecha">
+      <span class="material-symbols-outlined" aria-hidden="true">event</span>
+      {{ solicitud.fecha|date:'Y-m-d' }}
+    </span>
+  </p>
+  <p class="detalle-descripcion">{{ solicitud.descripcion }}</p>
   {% if solicitud.estado == 'abierta' %}
     <form method="post" action="{% url 'cerrar' solicitud.pk %}">
       {% csrf_token %}
-      <button type="submit">Cerrar solicitud</button>
+      <button type="submit" class="btn btn-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">done_all</span>
+        Cerrar solicitud
+      </button>
     </form>
   {% endif %}
+  <p class="form-actions detalle-actions">
+    <a href="{% url 'listado' %}" class="btn btn-secondary">
+      <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      Volver al listado
+    </a>
+  </p>
 </article>
 {% endblock %}

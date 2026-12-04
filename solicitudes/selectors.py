@@ -10,4 +10,6 @@ def aplicar_filtros(queryset, datos):
         queryset = queryset.filter(fecha__gte=datos["desde"])
     if datos.get("hasta"):
         queryset = queryset.filter(fecha__lte=datos["hasta"])
+    if datos.get("q"):
+        queryset = queryset.filter(titulo__icontains=datos["q"])
     return queryset.order_by("-fecha", "-pk")

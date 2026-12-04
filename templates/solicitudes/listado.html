@@ -1,28 +1,160 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block content %}
-<h2>Mis solicitudes</h2>
-<form method="get" action="{% url 'listado' %}">
-  {{ form.as_p }}
-  <button type="submit">Filtrar</button>
-  <a href="{% url 'listado' %}">Limpiar</a>
-</form>
+<header class="page-head">
+  <div>
+    <h2 class="page-title">Mis solicitudes</h2>
+    <p class="page-lead">Consulta, filtra y gestiona solo tus solicitudes.</p>
+  </div>
+  {% if not form.errors %}
+    <p class="page-count">
+      <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
+      {{ page_obj.paginator.count }} solicitud{{ page_obj.paginator.count|pluralize:"es" }}
+    </p>
+  {% endif %}
+</header>
+
+<section class="card card--filters" aria-labelledby="filtros-heading">
+  <h3 id="filtros-heading" class="card-heading">
+    <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+    Filtros
+  </h3>
+  <form method="get" action="{% url 'listado' %}" class="filtro-form">
+    <div class="field field--search" data-suggest data-suggest-url="{% url 'sugerencias' %}">
+      <label class="field__label" for="{{ form.q.id_for_label }}">{{ form.q.label }}</label>
+      <div class="field__control field__control--icon">
+        <span class="material-symbols-outlined" aria-hidden="true">search</span>
+        {{ form.q }}
+        <ul class="suggest__panel" role="listbox" hidden></ul>
+      </div>
+      {{ form.q.errors }}
+    </div>
+    <div class="filtro-grid">
+      <div class="field" data-estado>
+        <label class="field__label" id="estado-label" for="{{ form.estado.id_for_label }}">{{ form.estado.label }}</label>
+        <div class="field__control">
+          {{ form.estado }}
+          <button type="button" class="picker__trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="estado-label">
+            <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+            <span class="picker__value">Todos</span>
+            <span class="material-symbols-outlined picker__chevron" aria-hidden="true">expand_more</span>
+          </button>
+          <ul class="picker__panel" role="listbox" hidden></ul>
+        </div>
+        {{ form.estado.errors }}
+      </div>
+      <div class="field" data-fecha>
+        <label class="field__label" id="desde-label">{{ form.desde.label }}</label>
+        <div class="field__control">
+          {{ form.desde }}
+          <button type="button" class="picker__trigger" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="desde-label">
+            <span class="material-symbols-outlined" aria-hidden="true">calendar_today</span>
+            <span class="picker__value">dd-mm-aaaa</span>
+          </button>
+          <div class="cal" role="dialog" aria-label="Elegir fecha desde" hidden></div>
+        </div>
+        {{ form.desde.errors }}
+      </div>
+      <div class="field" data-fecha>
+        <label class="field__label" id="hasta-label">{{ form.hasta.label }}</label>
+        <div class="field__control">
+          {{ form.hasta }}
+          <button type="button" class="picker__trigger" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="hasta-label">
+            <span class="material-symbols-outlined" aria-hidden="true">calendar_today</span>
+            <span class="picker__value">dd-mm-aaaa</span>
+          </button>
+          <div class="cal" role="dialog" aria-label="Elegir fecha hasta" hidden></div>
+        </div>
+        {{ form.hasta.errors }}
+      </div>
+    </div>
+    {{ form.non_field_errors }}
+    <div class="form-actions form-actions--end">
+      <button type="submit" class="btn btn-primary">
+        <span class="material-symbols-outlined" aria-hidden="true">filter_alt</span>
+        Filtrar
+      </button>
+      <a href="{% url 'listado' %}" class="btn btn-ghost-red">Limpiar</a>
+    </div>
+  </form>
+</section>
+
 {% if form.errors %}
-  <p>Corrige los filtros para consultar resultados.</p>
+  <p class="form-errors-banner" role="alert">
+    <span class="material-symbols-outlined" aria-hidden="true">error</span>
+    Corrige los filtros para consultar resultados.
+  </p>
 {% else %}
-  <ul>
-  {% for solicitud in page_obj %}
-    <li><a href="{% url 'detalle' solicitud.pk %}">{{ solicitud.titulo }}</a>
-      · {{ solicitud.fecha|date:'Y-m-d' }} · {{ solicitud.get_estado_display }}</li>
-  {% empty %}<li>No hay resultados.</li>{% endfor %}
-  </ul>
-  <nav aria-label="Paginación">
-    {% if page_obj.has_previous %}
-      <a href="?{{ filtros }}{% if filtros %}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Anterior</a>
-    {% endif %}
-    <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
-    {% if page_obj.has_next %}
-      <a href="?{{ filtros }}{% if filtros %}&amp;{% endif %}page={{ page_obj.next_page_number }}">Siguiente</a>
-    {% endif %}
-  </nav>
+  <section class="card">
+    <div class="tabla-wrap">
+      <table class="tabla-solicitudes">
+        <caption class="visually-hidden">Solicitudes del usuario</caption>
+        <thead>
+          <tr>
+            <th scope="col">
+              <span class="material-symbols-outlined" aria-hidden="true">description</span>
+              Solicitud
+            </th>
+            <th scope="col" class="col-fecha">
+              <span class="material-symbols-outlined" aria-hidden="true">event</span>
+              Fecha
+            </th>
+            <th scope="col" class="col-estado">
+              <span class="material-symbols-outlined" aria-hidden="true">flag</span>
+              Estado
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for solicitud in page_obj %}
+          <tr>
+            <td>
+              <a class="tabla-titulo" href="{% url 'detalle' solicitud.pk %}">
+                <span class="material-symbols-outlined" aria-hidden="true">description</span>
+                {{ solicitud.titulo }}
+              </a>
+            </td>
+            <td class="col-fecha">{{ solicitud.fecha|date:'Y-m-d' }}</td>
+            <td class="col-estado">
+              {% if solicitud.estado == 'cerrada' %}
+                <span class="badge badge--cerrada">
+                  <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                  {{ solicitud.get_estado_display }}
+                </span>
+              {% else %}
+                <span class="badge badge--abierta">
+                  <span class="material-symbols-outlined" aria-hidden="true">pending</span>
+                  {{ solicitud.get_estado_display }}
+                </span>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="3">No hay resultados.</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <nav class="pagination" aria-label="Paginación">
+      {% if page_obj.has_previous %}
+        <a class="page-pill" href="?{{ filtros }}{% if filtros %}&amp;{% endif %}page={{ page_obj.previous_page_number }}">
+          <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+          Anterior
+        </a>
+      {% endif %}
+      <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}
+        <a class="page-pill" href="?{{ filtros }}{% if filtros %}&amp;{% endif %}page={{ page_obj.next_page_number }}">
+          Siguiente
+          <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+        </a>
+      {% endif %}
+    </nav>
+  </section>
 {% endif %}
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/filtros.js' %}"></script>
 {% endblock %}

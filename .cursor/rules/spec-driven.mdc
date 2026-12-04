@@ -1,0 +1,9 @@
+---
+description: Spec-driven — leer spec/ antes de cambiar comportamiento
+alwaysApply: true
+---
+Antes de implementar o modificar comportamiento en solicitudes/ o config/ (vistas, forms, selectors, urls, middleware de producto):
+1. Leer spec/entregalab.md y docs/requerimiento.md.
+2. Actualizar spec/entregalab.md si el cambio altera el contrato normativo.
+3. Luego código, tests (solicitudes/tests.py) y evidencias (docs/matriz.md).
+No contradecir CA-01…CA-12 del requerimiento. La carpeta spec/ en raíz es la fuente de verdad del producto; docs/ es para planes y evidencias.

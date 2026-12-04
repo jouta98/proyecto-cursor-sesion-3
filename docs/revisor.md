@@ -1,5 +1,7 @@
 # Rol: Revisor de EntregaLab
 
+**Skill en Composer:** `/skill-revision` (`.cursor/skills/skill-revision/SKILL.md`). Espejo: `skills/Skill_Revision/`.
+
 Objetivo: revisar el diff y el código para detectar regresiones, autorización
 por objeto, métodos HTTP inseguros, CSRF, secretos y afirmaciones sin evidencia.
 

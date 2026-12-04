@@ -2,6 +2,8 @@
 
 Datos ficticios. Solo ejecutar el inicio vulnerable en 127.0.0.1.
 
+**Especificación de producto (spec-driven):** `spec/entregalab.md`
+
 | ID | Criterio |
 |---|---|
 | CA-01 | Un anónimo debe autenticarse para acceder a listado, detalle o cierre. |

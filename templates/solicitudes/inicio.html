@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block main_class %}inicio-main{% endblock %}
+{% block content %}
+<section class="inicio">
+  <div class="inicio-fondo" aria-hidden="true"></div>
+  <div class="inicio-velo" aria-hidden="true"></div>
+  <div class="inicio-contenido">
+    <p class="inicio-eyebrow">EntregaLab</p>
+    <h1 class="inicio-titulo" aria-label="{{ saludo }}">
+      {% for letra in letras %}
+        {% if letra == " " %}
+          <span class="inicio-letra inicio-letra--espacio" style="--i: {{ forloop.counter0 }}" aria-hidden="true"> </span>
+        {% else %}
+          <span class="inicio-letra" style="--i: {{ forloop.counter0 }}" aria-hidden="true">{{ letra }}</span>
+        {% endif %}
+      {% endfor %}
+    </h1>
+    <p class="inicio-lead">Gestiona tus solicitudes en un entorno de práctica local.</p>
+    <a class="btn btn-primary inicio-cta" href="{% url 'listado' %}">
+      Ir a mis solicitudes
+      <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+    </a>
+  </div>
+</section>
+{% endblock %}

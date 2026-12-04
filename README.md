@@ -11,6 +11,19 @@ No necesita Node, Docker, API de IA ni base de datos externa.
 Trabajar en 01_inicio; usar las demás únicamente para comparar al cierre.
 No ejecutar inicio en un servidor público ni con datos reales.
 
+## Estado de esta copia (repo actual)
+
+Respecto al paquete docente **01_inicio**, aquí ya están integrados:
+
+- Correcciones **CA-06** y **CA-07** en vistas.
+- Ejercicio **búsqueda `q`** (formulario + `icontains`).
+- **29** pruebas en `solicitudes/tests.py` (ver `docs/matriz.md`).
+- Front institucional (`templates/`, `static/`).
+- Página **404** (`templates/404.html`; con `DEBUG=1` usa `config.middleware.Pagina404InstitucionalMiddleware`).
+
+Evidencias: `docs/entrega.md`, `docs/plan-pruebas.md`, `docs/plan-regresion.md`.  
+Spec: `spec/entregalab.md`.
+
 ## Instalación en PowerShell
 Ejecutar dentro de la carpeta elegida:
 
@@ -52,6 +65,16 @@ de producción. Las pruebas no constituyen una auditoría completa.
 Agregar q al formulario (opcional, máximo 80 caracteres, strip=True), filtrar
 por título con icontains y conservar autorización, filtros y paginación.
 
+En **esta copia** el ejercicio ya está implementado; validar con `manage.py test` y los casos TP-Q-* en `docs/matriz.md`.
+
 ## Evidencias
 En docs/matriz.md y docs/entrega.md registrar comandos y resultados observados.
 No copiar el estado de aprobación de otra versión sin ejecutar sus pruebas.
+
+## Documentación
+- **Contrato:** `docs/requerimiento.md` (CA-01…CA-12)
+- **Spec normativa (spec-driven):** `spec/entregalab.md` (carpeta `spec/` en raíz)
+- **Pruebas:** `docs/plan-pruebas.md`, `docs/matriz.md`, `docs/plan-regresion.md`
+- **Entrega:** `docs/entrega.md`
+- **Skills (Composer):** `/spec-entregalab`, `/skill-revision`, `/login-entregalab` → `.cursor/skills/README.md`
+- **Referencias skills:** `skills/README.md`

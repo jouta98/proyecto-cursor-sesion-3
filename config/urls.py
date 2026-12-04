@@ -6,3 +6,5 @@ urlpatterns = [
     path("accounts/logout/", LogoutView.as_view(), name="logout"),
     path("", include("solicitudes.urls")),
 ]
+
+handler404 = "config.views.page_not_found"

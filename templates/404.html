@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card error-page" role="alert" aria-labelledby="error-title">
+  <p class="error-page__code" aria-hidden="true">404</p>
+  <h1 id="error-title" class="page-title error-page__title">Página no encontrada</h1>
+  <p class="error-page__lead">
+    No encontramos esta solicitud o no tienes permiso para verla.
+  </p>
+  <p class="error-page__hint">
+    Verifica el enlace o vuelve a tus solicitudes autorizadas.
+  </p>
+  <div class="form-actions error-page__actions">
+    {% if user.is_authenticated %}
+      <a href="{% url 'listado' %}" class="btn btn-primary">Volver a mis solicitudes</a>
+    {% else %}
+      <a href="{% url 'login' %}" class="btn btn-primary">Ingresar</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

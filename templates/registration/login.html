@@ -1,10 +1,77 @@
 {% extends 'base.html' %}
+{% load static %}
+{% block body_class %}layout-login-v2{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/login-v2.css' %}">{% endblock %}
+{% block site_header %}{% endblock %}
+{% block main_class %}login-main{% endblock %}
 {% block content %}
-<h2>Ingresar</h2>
-<form method="post">
-  {% csrf_token %}
-  {{ form.as_p }}
-  <input type="hidden" name="next" value="{{ next }}">
-  <button type="submit">Ingresar</button>
-</form>
+<div class="login-v2-shell">
+  <aside class="login-v2-hero" aria-label="Presentación">
+    <div class="login-v2-hero-bg" aria-hidden="true"></div>
+    <div class="login-v2-hero-inner">
+      <div class="login-v2-brand">
+        <img class="login-v2-brand-logo" src="{% static 'img/mop-folio-logo.png' %}" alt="">
+        <div class="login-v2-brand-text">
+          <span class="login-v2-brand-title">Gobierno de Chile</span>
+          <span class="login-v2-brand-subtitle">Kit Digital · Laboratorio docente</span>
+        </div>
+      </div>
+      <div class="login-v2-intro">
+        <p class="login-v2-eyebrow">ENTREGALAB</p>
+        <h1>Gestión de solicitudes</h1>
+        <p class="login-v2-lead">
+          Acceso seguro para consultar y gestionar tus solicitudes. Datos ficticios
+          para práctica en entorno local.
+        </p>
+      </div>
+      <ul class="login-v2-features">
+        <li>
+          <span class="login-v2-feature-icon material-symbols-outlined" aria-hidden="true">lock</span>
+          <span>Autenticación obligatoria para listado y detalle</span>
+        </li>
+        <li>
+          <span class="login-v2-feature-icon material-symbols-outlined" aria-hidden="true">person_check</span>
+          <span>Solo ves solicitudes propias</span>
+        </li>
+        <li>
+          <span class="login-v2-feature-icon material-symbols-outlined" aria-hidden="true">filter_list</span>
+          <span>Filtros y paginación institucionales</span>
+        </li>
+      </ul>
+    </div>
+  </aside>
+  <section class="login-v2-panel" aria-labelledby="login-heading">
+    <div class="login-v2-panel-inner">
+      <p class="login-v2-shield">
+        <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+        Acceso institucional
+      </p>
+      <h2 id="login-heading" class="login-v2-panel-title">Ingresar</h2>
+      <p class="login-v2-panel-sub">Usa tu usuario del laboratorio (ana o bruno).</p>
+      <form method="post" class="login-v2-form">
+        {% csrf_token %}
+        <div class="field">
+          <label class="field__label" for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+          <div class="field__control field__control--icon">
+            <span class="material-symbols-outlined" aria-hidden="true">person</span>
+            {{ form.username }}
+          </div>
+          {{ form.username.errors }}
+        </div>
+        <div class="field">
+          <label class="field__label" for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+          <div class="field__control field__control--icon">
+            <span class="material-symbols-outlined" aria-hidden="true">key</span>
+            {{ form.password }}
+          </div>
+          {{ form.password.errors }}
+        </div>
+        {{ form.non_field_errors }}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="btn btn-primary">Ingresar</button>
+      </form>
+      <p class="login-v2-footer-lab">Sin datos reales · Usuario: ana o bruno · Clave: admin</p>
+    </div>
+  </section>
+</div>
 {% endblock %}
